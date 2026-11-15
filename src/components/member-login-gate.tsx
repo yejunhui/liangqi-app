@@ -68,10 +68,8 @@ export function MemberLoginGate() {
         [members, selectedMember?.id],
     );
     const bootstrapMemberId = useMemo(() => {
-        if (members.some((member) => hasMemberPin(member))) {
-            return undefined;
-        }
-        return [...members].sort((a, b) => a.createdAt - b.createdAt)[0]?.id;
+        const oldest = [...members].sort((a, b) => a.createdAt - b.createdAt)[0];
+        return oldest && !hasMemberPin(oldest) ? oldest.id : undefined;
     }, [members]);
     const targetBlocked = Boolean(
         target && !hasMemberPin(target) && target.id !== bootstrapMemberId,

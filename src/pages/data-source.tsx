@@ -216,12 +216,18 @@ export function DataSource() {
             setConnection(resolved);
             const books = await listRemoteBooks(resolved);
             setRemoteBooks(books);
-            toast(
-                books.length > 0
-                    ? t("连接成功，这个仓库已经有一本共享账")
-                    : t("连接成功，仓库是空的，可以上传当前账本"),
-                "success",
-            );
+            if (books.length === 1) {
+                const opened = await openRemoteBook(resolved, books[0].id);
+                toast(t("已打开“{0}”", [opened.name]), "success");
+                setConflicts(getConflictBackups());
+            } else {
+                toast(
+                    books.length > 0
+                        ? t("连接成功，这个仓库已经有一本共享账")
+                        : t("连接成功，仓库是空的，可以上传当前账本"),
+                    "success",
+                );
+            }
         } catch (cause) {
             setError(cause instanceof Error ? cause.message : t("连接失败"));
         } finally {
