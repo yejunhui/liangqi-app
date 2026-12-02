@@ -4,18 +4,28 @@
 
 **语言：** **简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
-**在线使用：** https://arksc.cn:8002/workbook/  
-**源码仓库：** [Gitee](https://gitee.com/PharaohMan/liangqi-app) · [GitHub](https://github.com/yejunhui/liangqi-app)  
-**开源协议：** AGPL-3.0-or-later · **AI / 开发上下文：** [AGENTS.md](AGENTS.md)
+[![GitHub stars](https://img.shields.io/github/stars/yejunhui/liangqi-app?style=flat-square&logo=github&label=stars)](https://github.com/yejunhui/liangqi-app/stargazers)
+[![Gitee stars](https://gitee.com/PharaohMan/liangqi-app/badge/star.svg?theme=dark)](https://gitee.com/PharaohMan/liangqi-app)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue?style=flat-square)](LICENSE)
+[![PWA](https://img.shields.io/badge/PWA-installable-5bbf8a?style=flat-square)](https://arksc.cn:8002/workbook/)
+[![Version](https://img.shields.io/badge/version-0.10.1-0f766e?style=flat-square)](package.json)
 
-两讫是一个**本地优先、可连接远程仓库**的记账 Web App，专门把两类支出分开：
+**把现金和赊账分开记的本地优先记账 PWA。**<br>
+多人共享 · 一个仓库一本账 · 可接 GitHub / Gitee / WebDAV · 数据始终留在自己手里
 
-- **现金支出**：现在就从存款里扣。
-- **赊账支出**：不动存款，记账时就计入支出并增加负债；还款时再减少存款和负债，不重复计入支出。
+[**立即使用 →**](https://arksc.cn:8002/workbook/) · [30 秒上手](#30-秒上手) · [功能](#功能) · [自己部署](docs/deployment.md) · [源码](https://github.com/yejunhui/liangqi-app)
 
-默认情况下数据只保存在本机，可以放多个账本；连接 GitHub、Gitee 或 WebDAV 后，一个仓库保存一本共享账，多个成员共用同一个仓库。连接远程时优先使用远程数据，离线自动回退本地。
+![两讫桌面端与手机端首页：净资产、本月支出和待还账单](docs/screenshots/hero.webp)
 
-![两讫首页](docs/screenshots/dashboard.png)
+## 30 秒上手
+
+1. **打开** https://arksc.cn:8002/workbook/ 。无需注册，数据默认只保存在本机浏览器。
+2. **记一笔**：选「记支出」直接从存款扣款；选「记赊账」增加负债并生成待还账单，之后到「账单」页还款。
+3. **要多人共享**：到「数据源」连接一个 GitHub / Gitee / WebDAV 仓库。一个仓库对应一本共享账，成员各自设置密码后登录。
+
+> 赊账在记账时就计入支出；还款只减少存款、负债和可支配资产，**不会重复计入支出**。净资产 = 总资产 − 总负债；可支配资产只统计流动资产。
+
+本地运行和自己的部署方式见 [本地开发](#本地开发) 和 [docs/deployment.md](docs/deployment.md)。
 
 ## 它解决什么问题
 
@@ -83,10 +93,6 @@
 | 账户 | 手机端 |
 | --- | --- |
 | ![账户页](docs/screenshots/accounts.png) | <img src="docs/screenshots/mobile.png" width="280" alt="手机端首页" /> |
-
-| 数据源 | |
-| --- | --- |
-| ![数据源页](docs/screenshots/data-source.png) | 本地 / GitHub / Gitee / WebDAV 四种模式 |
 
 ## 远程仓库结构
 
@@ -180,9 +186,9 @@ GitHub / Gitee 只需要两个字段：
 
 支持 Nextcloud、Alist、群晖等标准 WebDAV。填写地址、用户名、密码即可。WebDAV 服务器需要允许浏览器跨域访问（CORS），否则连接会失败。
 
-## 快速开始
+## 本地开发
 
-要求 Node.js 22+ 和 pnpm。
+想自己运行或改代码，要求 Node.js 22+ 和 pnpm。
 
 ```bash
 pnpm install

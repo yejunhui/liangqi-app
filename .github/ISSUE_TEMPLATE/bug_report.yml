@@ -1,0 +1,84 @@
+name: Bug report / 问题反馈
+description: Report a reproducible problem with Liangqi. / 反馈可以复现的问题。
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认问题能在最新版复现，并删除截图、日志中的 token、密码、成员密码哈希和真实账目数据。
+        Thanks for reporting. Please reproduce on the latest version and remove tokens, passwords, password hashes, and real ledger data from screenshots or logs.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened? / 发生了什么
+      description: A short description of the problem. / 简要描述问题。
+      placeholder: "Example: After recording a repayment, the bill still shows the old remaining amount."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: How are you using Liangqi? / 使用方式
+      options:
+        - Hosted app (arksc.cn) / 在线版
+        - Self-hosted static build / 自己部署的静态版本
+        - Local development (pnpm dev) / 本地开发
+        - Other / 其他
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS / 浏览器与系统
+      description: Include the browser version and whether it is installed as a PWA. / 请包含浏览器版本，以及是否以 PWA 安装。
+      placeholder: "Example: Chrome 131 on Android 15, installed as PWA"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Use sample amounts and account names instead of real data. / 请用示例金额和账户名，不要使用真实账目。
+      placeholder: |
+        1. Open ...
+        2. Create an asset account with ...
+        3. Record a credit purchase of ...
+        4. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / 期望结果
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / 实际结果
+      description: Screenshots or a short screen recording help a lot. / 截图或短录屏会很有帮助。
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors or sync status / 控制台报错或同步状态
+      description: Optional. Remove secrets before pasting. / 可选，粘贴前请删除敏感信息。
+      render: shell
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check / 隐私确认
+      options:
+        - label: I removed tokens, passwords, password hashes, and real ledger data from this report. / 我已从报告中删除 token、密码、密码哈希和真实账目数据。
+          required: true

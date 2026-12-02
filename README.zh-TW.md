@@ -4,18 +4,28 @@
 
 **語言：** [簡體中文](README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
-**線上使用：** https://arksc.cn:8002/workbook/  
-**原始碼儲存庫：** [Gitee](https://gitee.com/PharaohMan/liangqi-app) · [GitHub](https://github.com/yejunhui/liangqi-app)  
-**開源協議：** AGPL-3.0-or-later · **AI／開發脈絡：** [AGENTS.md](AGENTS.md)
+[![GitHub stars](https://img.shields.io/github/stars/yejunhui/liangqi-app?style=flat-square&logo=github&label=stars)](https://github.com/yejunhui/liangqi-app/stargazers)
+[![Gitee stars](https://gitee.com/PharaohMan/liangqi-app/badge/star.svg?theme=dark)](https://gitee.com/PharaohMan/liangqi-app)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue?style=flat-square)](LICENSE)
+[![PWA](https://img.shields.io/badge/PWA-installable-5bbf8a?style=flat-square)](https://arksc.cn:8002/workbook/)
+[![Version](https://img.shields.io/badge/version-0.10.1-0f766e?style=flat-square)](package.json)
 
-兩訖是一個**本機優先、可連線遠端儲存庫**的記帳 Web App，專門把兩類支出分開：
+**把現金和賒帳分開記的本機優先記帳 PWA。**<br>
+多人共享 · 一個儲存庫一本帳 · 可接 GitHub / Gitee / WebDAV · 資料始終留在自己手裡
 
-- **現金支出**：現在就從存款里扣。
-- **賒帳支出**：不動存款，記帳時就計入支出並增加負債；還款時再減少存款和負債，不重複計入支出。
+[**立即使用 →**](https://arksc.cn:8002/workbook/) · [30 秒上手](#30-秒上手) · [功能](#功能) · [自己部署](docs/deployment.md) · [原始碼](https://github.com/yejunhui/liangqi-app)
 
-預設情況下資料只儲存在本機，可以放多個帳本；連線 GitHub、Gitee 或 WebDAV 後，一個儲存庫儲存一本共享帳，多個成員共用同一個儲存庫。連線遠端時優先使用遠端資料，離線自動回退本機。
+![兩訖桌面端與手機端首頁：淨資產、本月支出和待還帳單](docs/screenshots/hero.webp)
 
-![兩訖首頁](docs/screenshots/dashboard.png)
+## 30 秒上手
+
+1. **開啟** https://arksc.cn:8002/workbook/ 。無需註冊，資料預設只儲存在本機瀏覽器。
+2. **記一筆**：選「記支出」直接從存款扣款；選「記賒帳」增加負債並產生待還帳單，之後到「帳單」頁還款。
+3. **要多人共享**：到「資料來源」連接一個 GitHub / Gitee / WebDAV 儲存庫。一個儲存庫對應一本共享帳，成員各自設定密碼後登入。
+
+> 賒帳在記帳時就計入支出；還款只減少存款、負債和可支配資產，**不會重複計入支出**。淨資產 = 總資產 − 總負債；可支配資產只統計流動資產。
+
+本機執行和自己的部署方式見 [本機開發](#本機開發) 和 [docs/deployment.md](docs/deployment.md)。
 
 ## 它解決什麼問題
 
@@ -83,10 +93,6 @@
 | 帳戶 | 手機端 |
 | --- | --- |
 | ![帳戶頁](docs/screenshots/accounts.png) | <img src="docs/screenshots/mobile.png" width="280" alt="手機端首頁" /> |
-
-| 資料來源 | |
-| --- | --- |
-| ![資料來源頁](docs/screenshots/data-source.png) | 本機 / GitHub / Gitee / WebDAV 四種模式 |
 
 ## 遠端儲存庫結構
 
@@ -180,9 +186,9 @@ GitHub / Gitee 只需要兩個欄位：
 
 支援 Nextcloud、Alist、群暉等標準 WebDAV。填寫地址、使用者名稱、密碼即可。WebDAV 伺服器需要允許瀏覽器跨域訪問（CORS），否則連線會失敗。
 
-## 快速開始
+## 本機開發
 
-要求 Node.js 22+ 和 pnpm。
+想自己執行或改程式碼，要求 Node.js 22+ 和 pnpm。
 
 ```bash
 pnpm install

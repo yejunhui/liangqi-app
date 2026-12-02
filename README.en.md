@@ -4,18 +4,28 @@
 
 **Languages:** [简体中文](README.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
-**Live app:** https://arksc.cn:8002/workbook/  
-**Source:** [Gitee](https://gitee.com/PharaohMan/liangqi-app) · [GitHub](https://github.com/yejunhui/liangqi-app)  
-**License:** AGPL-3.0-or-later · **AI / developer context:** [AGENTS.md](AGENTS.md)
+[![GitHub stars](https://img.shields.io/github/stars/yejunhui/liangqi-app?style=flat-square&logo=github&label=stars)](https://github.com/yejunhui/liangqi-app/stargazers)
+[![Gitee stars](https://gitee.com/PharaohMan/liangqi-app/badge/star.svg?theme=dark)](https://gitee.com/PharaohMan/liangqi-app)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue?style=flat-square)](LICENSE)
+[![PWA](https://img.shields.io/badge/PWA-installable-5bbf8a?style=flat-square)](https://arksc.cn:8002/workbook/)
+[![Version](https://img.shields.io/badge/version-0.10.1-0f766e?style=flat-square)](package.json)
 
-Liangqi is a **local-first shared-ledger web app** that keeps cash spending and credit purchases separate:
+**A local-first ledger that keeps cash spending and credit purchases separate.**<br>
+Shared books · One repository per book · GitHub / Gitee / WebDAV sync · Your data stays yours
 
-- **Cash spending** is deducted from savings immediately.
-- **Credit purchases** do not touch savings. They count as expenses immediately and increase liabilities; repayment later reduces savings, liabilities, and disposable assets without counting the expense again.
+[**Open the app →**](https://arksc.cn:8002/workbook/) · [30-second start](#30-second-start) · [Features](#features) · [Self-host](docs/deployment.md) · [Source](https://github.com/yejunhui/liangqi-app)
 
-Data lives in the browser by default. Multiple books are supported. Connect a GitHub, Gitee, or WebDAV repository to share one book with multiple members. When a remote is connected, Liangqi reads remote data first and falls back to local data offline.
+![Liangqi desktop and mobile dashboards with net worth, monthly spending, and bills due](docs/screenshots/hero.webp)
 
-![Liangqi dashboard](docs/screenshots/dashboard.png)
+## 30-second start
+
+1. **Open** https://arksc.cn:8002/workbook/ . No sign-up. Data stays in your browser by default.
+2. **Record an entry**: choose **Add expense** to deduct from savings now, or **Record credit purchase** to create a liability and a bill to repay later.
+3. **Share with others**: connect a GitHub / Gitee / WebDAV repository in **Data sources**. One repository holds one shared book; each member sets a password and signs in.
+
+> A credit purchase counts as an expense when recorded. Repayment only reduces savings, liabilities, and disposable assets—**it never counts the expense twice**. Net worth = assets − liabilities; disposable assets include liquid asset accounts only.
+
+To run locally or deploy your own copy, see [Local development](#local-development) and [docs/deployment.md](docs/deployment.md).
 
 ## The problem it solves
 
@@ -76,6 +86,10 @@ Key rules:
 | Bills | Entries |
 | --- | --- |
 | ![Bills](docs/screenshots/bills.png) | ![Entries](docs/screenshots/entries.png) |
+
+| Accounts | Mobile |
+| --- | --- |
+| ![Accounts](docs/screenshots/accounts.png) | <img src="docs/screenshots/mobile.png" width="280" alt="Liangqi mobile dashboard" /> |
 
 ## Remote repository layout
 
@@ -169,9 +183,9 @@ Standard WebDAV servers such as Nextcloud, Alist, and Synology are supported. En
 
 `server/oauth-worker` is a reference GitHub/Gitee OAuth code-exchange implementation. The current connection UI uses tokens only; the OAuth code is retained but not wired into the buttons.
 
-## Quick start
+## Local development
 
-Requires Node.js 22+ and pnpm.
+To run or modify Liangqi yourself, you need Node.js 22+ and pnpm.
 
 ```bash
 pnpm install

@@ -1,0 +1,67 @@
+name: Feature request / 功能建议
+description: Suggest an improvement that fits Liangqi's accounting model. / 建议符合两讫账务模型的新功能或改进。
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        两讫优先保证账务口径正确、本地优先和共享同步可靠。请先说明要解决的问题，再描述你希望的功能。
+        Liangqi prioritizes correct accounting, local-first behavior, and reliable sharing. Describe the problem first, then the feature you have in mind.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve? / 你想解决什么问题
+      description: Describe the real workflow or pain point, not only the UI you imagine. / 请描述真实场景或痛点，而不只是界面方案。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / 建议方案
+      description: How should Liangqi behave? / 你希望两讫如何工作？
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / 考虑过的替代方案
+      description: Optional. Existing workarounds, other apps, or simpler approaches. / 可选，现有替代做法、其他应用或更简单的方案。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 相关模块
+      multiple: true
+      options:
+        - Accounting rules / 账务规则
+        - Bills and repayments / 账单与还款
+        - Sharing and sync / 共享与同步
+        - Import, export, and backup / 导入、导出与备份
+        - Reports and analysis / 报表与分析
+        - UI and accessibility / 界面与无障碍
+        - Deployment and PWA / 部署与 PWA
+        - Documentation and translations / 文档与翻译
+        - Other / 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Who would benefit? / 谁会受益
+      description: Optional. Family books, frequent credit-card users, self-hosters, and so on. / 可选，例如家庭账本、信用卡用户或自部署用户。
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check / 范围确认
+      options:
+        - label: This request keeps the existing accounting rules — credit purchases count as expenses when recorded, and repayments do not count again. / 这个建议保留现有账务规则：赊账记账时计入支出，还款不重复计入支出。
+          required: true
+        - label: This request does not require sending ledger data to a Liangqi-operated server. / 这个建议不需要把账目数据发送到两讫运营的服务器。
+          required: true

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: 在线使用 / Live app
+    url: https://arksc.cn:8002/workbook/
+    about: 先试试最新版，无需注册。Try the latest version without signing up.
+
+  - name: 使用与部署文档 / Deployment guide
+    url: https://github.com/yejunhui/liangqi-app/blob/main/docs/deployment.md
+    about: 安装 PWA、连接共享账、自建部署和常见问题。PWA install, shared books, self-hosting, and troubleshooting.
+
+  - name: 讨论区 / Discussions
+    url: https://github.com/yejunhui/liangqi-app/discussions
+    about: 使用问题、想法和展示你的账本。Usage questions, ideas, and show your setup.
