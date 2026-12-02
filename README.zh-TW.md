@@ -8,7 +8,7 @@
 [![Gitee stars](https://gitee.com/PharaohMan/liangqi-app/badge/star.svg?theme=dark)](https://gitee.com/PharaohMan/liangqi-app)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue?style=flat-square)](LICENSE)
 [![PWA](https://img.shields.io/badge/PWA-installable-5bbf8a?style=flat-square)](https://arksc.cn:8002/workbook/)
-[![Version](https://img.shields.io/badge/version-0.10.1-0f766e?style=flat-square)](package.json)
+[![Release](https://img.shields.io/github/v/release/yejunhui/liangqi-app?style=flat-square&label=release&color=0f766e)](https://github.com/yejunhui/liangqi-app/releases/latest)
 
 **把現金和賒帳分開記的本機優先記帳 PWA。**<br>
 多人共享 · 一個儲存庫一本帳 · 可接 GitHub / Gitee / WebDAV · 資料始終留在自己手裡
