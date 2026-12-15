@@ -7,6 +7,7 @@ import type { RecurringRule } from "@/types";
 import {
     advanceRecurringDate,
     getDueOccurrences,
+    getFirstFutureRecurringDate,
     getNextRecurringDate,
 } from "@/domain/recurring";
 
@@ -73,5 +74,19 @@ describe("recurring dates", () => {
     it("ignores paused rules", () => {
         const paused = rule({ enabled: false });
         expect(getDueOccurrences(paused, Date.now())).toEqual([]);
+    });
+
+    it("starts a new fixed deduction after the recorded occurrence", () => {
+        const start = new Date(2026, 0, 31, 12).getTime();
+        const now = new Date(2026, 1, 15, 12).getTime();
+        const next = getFirstFutureRecurringDate(start, "monthly", 1, now);
+        expect(new Date(next).getMonth()).toBe(1);
+        expect(new Date(next).getDate()).toBe(28);
+
+        const oldStart = new Date(2026, 0, 1, 12).getTime();
+        const later = new Date(2026, 2, 15, 12).getTime();
+        expect(
+            getFirstFutureRecurringDate(oldStart, "monthly", 1, later),
+        ).toBe(new Date(2026, 3, 1, 12).getTime());
     });
 });

@@ -14,10 +14,11 @@ import {
     Plus,
     ReceiptText,
     RefreshCw,
+    Repeat,
     Wallet,
     X,
 } from "lucide-react";
-import type { EntryKind, EntryLocation } from "@/types";
+import type { EntryKind, EntryLocation, RecurringFrequency } from "@/types";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/button";
 import { AccountModal } from "@/components/account-modal";
@@ -39,7 +40,12 @@ import {
     getExchangeRate,
     type ExchangeRateQuote,
 } from "@/domain/exchange-rates";
-import { fromDateInputValue, toDateInputValue } from "@/utils/date";
+import { getFirstFutureRecurringDate } from "@/domain/recurring";
+import {
+    formatDateFull,
+    fromDateInputValue,
+    toDateInputValue,
+} from "@/utils/date";
 import { useCurrency, useLedgerStore } from "@/store/ledger";
 import { getActiveMember } from "@/store/member-session";
 import { useUIStore } from "@/store/ui";
@@ -53,6 +59,16 @@ const KIND_OPTIONS: Array<{ value: EntryKind; label: string; icon: typeof Wallet
     { value: "income", label: t("收入"), icon: ArrowDownUp },
     { value: "repayment", label: t("还款"), icon: CreditCard },
     { value: "transfer", label: t("转账"), icon: ArrowRightLeft },
+];
+
+const RECURRING_FREQUENCIES: Array<{
+    value: RecurringFrequency;
+    label: string;
+}> = [
+    { value: "daily", label: t("天") },
+    { value: "weekly", label: t("周") },
+    { value: "monthly", label: t("月") },
+    { value: "yearly", label: t("年") },
 ];
 
 export function EntryModal() {
@@ -97,6 +113,10 @@ export function EntryModal() {
     const [dueDate, setDueDate] = useState("");
     const [billId, setBillId] = useState("");
     const [note, setNote] = useState("");
+    const [recurring, setRecurring] = useState(false);
+    const [recurringFrequency, setRecurringFrequency] =
+        useState<RecurringFrequency>("monthly");
+    const [recurringInterval, setRecurringInterval] = useState("1");
     const [location, setLocation] = useState<EntryLocation | undefined>(undefined);
     const [files, setFiles] = useState<File[]>([]);
     const [error, setError] = useState("");
@@ -156,6 +176,25 @@ export function EntryModal() {
             parsedAmount === null ||
             parsedAmount <= 0 ||
             parsedAmount > liabilityBalance);
+    const recurringPreview = useMemo(() => {
+        if (kind !== "expense" || !recurring) {
+            return undefined;
+        }
+        const intervalValue = Number.parseInt(recurringInterval, 10);
+        const timestamp = fromDateInputValue(date);
+        if (
+            !Number.isInteger(intervalValue) ||
+            intervalValue <= 0 ||
+            timestamp === null
+        ) {
+            return undefined;
+        }
+        return getFirstFutureRecurringDate(
+            timestamp,
+            recurringFrequency,
+            intervalValue,
+        );
+    }, [kind, recurring, recurringFrequency, recurringInterval, date]);
 
     useEffect(() => {
         if (!open) {
@@ -219,6 +258,9 @@ export function EntryModal() {
         setDueDate("");
         setBillId(initialBill?.id ?? "");
         setNote(prefill?.note ?? "");
+        setRecurring(false);
+        setRecurringFrequency("monthly");
+        setRecurringInterval("1");
         setLocation(prefill?.location);
         setFiles([]);
         setError("");
@@ -372,6 +414,20 @@ export function EntryModal() {
                 setError(t("请选择支出分类"));
                 return;
             }
+            let inlineRecurring:
+                | { frequency: RecurringFrequency; interval: number }
+                | undefined;
+            if (recurring) {
+                const intervalValue = Number.parseInt(recurringInterval, 10);
+                if (!Number.isInteger(intervalValue) || intervalValue <= 0) {
+                    setError(t("间隔必须是大于 0 的整数"));
+                    return;
+                }
+                inlineRecurring = {
+                    frequency: recurringFrequency,
+                    interval: intervalValue,
+                };
+            }
             if (paymentMode === "asset") {
                 if (!assetAccountId) {
                     setError(t("请选择储蓄账户"));
@@ -386,6 +442,7 @@ export function EntryModal() {
                     location,
                     originalAmount,
                     note,
+                    recurring: inlineRecurring,
                     source: { type: "asset", accountId: assetAccountId },
                 });
                 if (!result.ok) {
@@ -393,7 +450,12 @@ export function EntryModal() {
                     return;
                 }
                 createdEntryId = result.entryId;
-                toast(t("支出已记入，存款已扣减"), "success");
+                toast(
+                    inlineRecurring
+                        ? t("支出已记入，并已设为固定扣款")
+                        : t("支出已记入，存款已扣减"),
+                    "success",
+                );
             } else {
                 if (!liabilityAccountId) {
                     setError(t("请选择负债账户"));
@@ -417,6 +479,7 @@ export function EntryModal() {
                     location,
                     originalAmount,
                     note,
+                    recurring: inlineRecurring,
                     source: {
                         type: "liability",
                         accountId: liabilityAccountId,
@@ -429,7 +492,12 @@ export function EntryModal() {
                     return;
                 }
                 createdEntryId = result.entryId;
-                toast(t("已生成待还账单，存款不变，暂不计支出"), "success");
+                toast(
+                    inlineRecurring
+                        ? t("已生成待还账单，并已设为固定扣款")
+                        : t("已生成待还账单，存款不变，暂不计支出"),
+                    "success",
+                );
             }
         } else if (kind === "income") {
             if (!categoryId) {
@@ -826,6 +894,70 @@ export function EntryModal() {
                             value={categoryId}
                             onChange={setCategoryId}
                         />
+
+                        <div className="rounded-2xl border border-line bg-surface-2/45 p-3.5">
+                            <label className="flex cursor-pointer items-start gap-2.5">
+                                <input
+                                    type="checkbox"
+                                    checked={recurring}
+                                    onChange={(event) => setRecurring(event.target.checked)}
+                                    className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]"
+                                />
+                                <span className="min-w-0 flex-1">
+                                    <span className="flex items-center gap-1.5 text-xs font-semibold text-text">
+                                        <Repeat className="size-3.5 text-accent" />
+                                        {t("设为固定扣款")}
+                                    </span>
+                                    <span className="mt-0.5 block text-[10px] leading-relaxed text-muted">
+                                        {t("像会员订阅一样，按周期自动扣款并生成流水。")}
+                                    </span>
+                                </span>
+                            </label>
+
+                            {recurring && (
+                                <div className="mt-3 space-y-3">
+                                    <div className="grid gap-3 sm:grid-cols-2">
+                                        <label className="block">
+                                            <span className="mb-1.5 block text-xs font-semibold text-muted">{t("频率")}</span>
+                                            <select
+                                                className="field"
+                                                value={recurringFrequency}
+                                                onChange={(event) =>
+                                                    setRecurringFrequency(
+                                                        event.target.value as RecurringFrequency,
+                                                    )
+                                                }
+                                            >
+                                                {RECURRING_FREQUENCIES.map((item) => (
+                                                    <option key={item.value} value={item.value}>
+                                                        {t("每")}{item.label}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </label>
+                                        <label className="block">
+                                            <span className="mb-1.5 block text-xs font-semibold text-muted">{t("间隔")}</span>
+                                            <input
+                                                className="field"
+                                                value={recurringInterval}
+                                                onChange={(event) =>
+                                                    setRecurringInterval(event.target.value)
+                                                }
+                                                inputMode="numeric"
+                                                placeholder="1"
+                                            />
+                                        </label>
+                                    </div>
+                                    <p className="rounded-xl bg-surface px-3 py-2 text-[10px] leading-relaxed text-muted">
+                                        {recurringPreview
+                                            ? t("本次支出会先记入，下次扣款：{0}", [
+                                                  formatDateFull(recurringPreview),
+                                              ])
+                                            : t("请输入大于 0 的扣款间隔。")}
+                                    </p>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 )}
 

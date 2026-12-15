@@ -1475,5 +1475,11 @@ export const ES: Record<string, string> = {
     "口径：现金支出和赊账在记账时计入支出；还款不计支出；转账不计收支。": "Criterio: gastos en efectivo y compras a crédito cuentan al registrarse; los pagos no son gasto; las transferencias no cuentan.",
     "现金支出和赊账在记账时计入支出；还款只减少资产和负债；转账不计收支。外币按记账时汇率换算成本位币。": "Los gastos en efectivo y las compras a crédito cuentan al registrarse; el pago solo reduce activos y pasivos; las transferencias no cuentan. Las divisas se convierten al tipo de cambio registrado.",
     "支出 · 负债": "Gasto · Pasivo",
-    "还款会自动冲抵该负债账户下最早的未结清账单。": "El pago se aplica automáticamente a la factura pendiente más antigua de esta cuenta de pasivo."
+    "还款会自动冲抵该负债账户下最早的未结清账单。": "El pago se aplica automáticamente a la factura pendiente más antigua de esta cuenta de pasivo.",
+    "设为固定扣款": "Establecer como cargo fijo",
+    "像会员订阅一样，按周期自动扣款并生成流水。": "Cobra automáticamente según el ciclo y crea un movimiento, como una suscripción.",
+    "本次支出会先记入，下次扣款：{0}": "Este gasto se registra ahora; próximo cargo: {0}",
+    "请输入大于 0 的扣款间隔。": "Introduce un intervalo de cargo mayor que 0.",
+    "支出已记入，并已设为固定扣款": "Gasto registrado y establecido como cargo fijo",
+    "已生成待还账单，并已设为固定扣款": "Factura pendiente creada y establecida como cargo fijo"
 };

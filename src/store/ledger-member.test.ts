@@ -69,6 +69,37 @@ describe("ledger member defaults", () => {
         expect(entry?.ownerId).toBe("member_bob");
     });
 
+    it("creates a fixed deduction rule together with the first expense", () => {
+        const date = Date.now();
+        const before = useLedgerStore.getState().entries.length;
+        const result = useLedgerStore.getState().addExpense({
+            amount: 3_500,
+            date,
+            categoryId: "cat_food",
+            note: "会员订阅",
+            source: { type: "asset", accountId: "acc_cash" },
+            recurring: { frequency: "monthly", interval: 1 },
+        });
+
+        expect(result.ok).toBe(true);
+        if (!result.ok) {
+            return;
+        }
+        const state = useLedgerStore.getState();
+        const entry = state.entries.find((item) => item.id === result.entryId);
+        const rule = state.recurringRules.find(
+            (item) => item.id === result.recurringId,
+        );
+        expect(entry?.recurringId).toBe(rule?.id);
+        expect(rule?.name).toBe("会员订阅");
+        expect(rule?.accountId).toBe("acc_cash");
+        expect(rule?.nextDueDate).toBeGreaterThan(date);
+
+        const posted = state.postDueRecurring(Date.now());
+        expect(posted.ok).toBe(true);
+        expect(useLedgerStore.getState().entries.length).toBe(before + 1);
+    });
+
     it("attributes a new income to the logged-in member by default", () => {
         const result = useLedgerStore.getState().addIncome({
             amount: 5_000,

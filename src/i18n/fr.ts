@@ -1475,5 +1475,11 @@ export const FR: Record<string, string> = {
     "口径：现金支出和赊账在记账时计入支出；还款不计支出；转账不计收支。": "Méthode : dépenses en espèces et achats à crédit comptent à l’enregistrement ; les remboursements ne sont pas des dépenses ; les virements sont exclus.",
     "现金支出和赊账在记账时计入支出；还款只减少资产和负债；转账不计收支。外币按记账时汇率换算成本位币。": "Les dépenses en espèces et les achats à crédit comptent à l’enregistrement ; le remboursement ne réduit que les actifs et les passifs ; les virements sont exclus. Les devises sont converties au taux enregistré.",
     "支出 · 负债": "Dépense · Passif",
-    "还款会自动冲抵该负债账户下最早的未结清账单。": "Le remboursement est appliqué automatiquement à la facture impayée la plus ancienne de ce compte de passif."
+    "还款会自动冲抵该负债账户下最早的未结清账单。": "Le remboursement est appliqué automatiquement à la facture impayée la plus ancienne de ce compte de passif.",
+    "设为固定扣款": "Définir comme prélèvement fixe",
+    "像会员订阅一样，按周期自动扣款并生成流水。": "Débite automatiquement selon le cycle et crée une opération, comme un abonnement.",
+    "本次支出会先记入，下次扣款：{0}": "Cette dépense est enregistrée maintenant ; prochain prélèvement : {0}",
+    "请输入大于 0 的扣款间隔。": "Saisissez un intervalle de prélèvement supérieur à 0.",
+    "支出已记入，并已设为固定扣款": "Dépense enregistrée et définie comme prélèvement fixe",
+    "已生成待还账单，并已设为固定扣款": "Facture à payer créée et définie comme prélèvement fixe"
 };

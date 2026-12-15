@@ -39,14 +39,14 @@ import {
 } from "@/domain/ledger";
 import { getActiveBook, useLibraryStore } from "@/store/library";
 import { getActiveMember, canModifyOwner } from "@/store/member-session";
-import { advanceRecurringDate } from "@/domain/recurring";
+import { advanceRecurringDate, getFirstFutureRecurringDate } from "@/domain/recurring";
 import { newId } from "@/utils/id";
 
 import { t } from "@/i18n";
 
 export type Result = { ok: true } | { ok: false; error: string };
 export type AddEntryResult =
-    | { ok: true; entryId: string; billId?: string }
+    | { ok: true; entryId: string; billId?: string; recurringId?: string }
     | { ok: false; error: string };
 
 export interface ExpenseInput {
@@ -59,6 +59,11 @@ export interface ExpenseInput {
     originalAmount?: OriginalAmount;
     note?: string;
     recurringId?: string;
+    /** When set, the current expense also creates a recurring rule. */
+    recurring?: {
+        frequency: RecurringFrequency;
+        interval: number;
+    };
     actor?: Actor;
     source:
         | { type: "asset"; accountId: string }
@@ -358,6 +363,46 @@ const createActions = (
             return fail(t("请先选择当前记账成员"));
         }
         const note = cleanNote(input.note);
+        if (input.recurring && !isPositiveInteger(input.recurring.interval)) {
+            return fail(t("间隔必须是大于 0 的整数"));
+        }
+        const buildRecurringRule = (
+            accountId: string | undefined,
+            liabilityAccountId: string | undefined,
+        ): RecurringRule | undefined => {
+            if (!input.recurring) {
+                return undefined;
+            }
+            const { frequency, interval } = input.recurring;
+            return {
+                id: newId("recurring"),
+                name:
+                    cleanNote(input.note) ??
+                    (input.source.type === "liability"
+                        ? cleanNote(input.source.title)
+                        : undefined) ??
+                    category.name,
+                kind: "expense",
+                amount: input.amount,
+                frequency,
+                interval,
+                startDate: input.date,
+                nextDueDate: getFirstFutureRecurringDate(
+                    input.date,
+                    frequency,
+                    interval,
+                ),
+                enabled: true,
+                categoryId: category.id,
+                accountId,
+                liabilityAccountId,
+                memberId,
+                tagIds,
+                note,
+                ...actorFields(actor, createdAt),
+                createdAt,
+            };
+        };
 
         if (input.source.type === "asset") {
             const account = state.accounts.find((item) => item.id === input.source.accountId);
@@ -365,6 +410,7 @@ const createActions = (
                 return fail(t("请选择储蓄账户"));
             }
 
+            const rule = buildRecurringRule(account.id, undefined);
             const entry: Entry = {
                 id: newId("entry"),
                 kind: "expense",
@@ -375,14 +421,19 @@ const createActions = (
                 memberId,
                 tagIds,
                 note,
-                recurringId: input.recurringId,
+                recurringId: rule?.id ?? input.recurringId,
                 location: input.location,
                 originalAmount: input.originalAmount,
                 ...actorFields(actor, createdAt),
                 createdAt,
             };
-            set({ entries: [...state.entries, entry] });
-            return { ok: true, entryId: entry.id };
+            set({
+                entries: [...state.entries, entry],
+                ...(rule
+                    ? { recurringRules: [...state.recurringRules, rule] }
+                    : {}),
+            });
+            return { ok: true, entryId: entry.id, recurringId: rule?.id };
         }
 
         const liability = state.accounts.find((item) => item.id === input.source.accountId);
@@ -409,6 +460,7 @@ const createActions = (
             ...actorFields(actor, createdAt),
             createdAt,
         };
+        const rule = buildRecurringRule(undefined, liability.id);
         const entry: Entry = {
             id: newId("entry"),
             kind: "expense",
@@ -420,7 +472,7 @@ const createActions = (
             memberId,
             tagIds,
             note,
-            recurringId: input.recurringId,
+            recurringId: rule?.id ?? input.recurringId,
             location: input.location,
             originalAmount: input.originalAmount,
             ...actorFields(actor, createdAt),
@@ -430,8 +482,11 @@ const createActions = (
         set({
             bills: [...state.bills, bill],
             entries: [...state.entries, entry],
+            ...(rule
+                ? { recurringRules: [...state.recurringRules, rule] }
+                : {}),
         });
-        return { ok: true, billId, entryId: entry.id };
+        return { ok: true, billId, entryId: entry.id, recurringId: rule?.id };
     },
 
     addIncome(input) {

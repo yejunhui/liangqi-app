@@ -1475,5 +1475,11 @@ export const DE: Record<string, string> = {
     "口径：现金支出和赊账在记账时计入支出；还款不计支出；转账不计收支。": "Grundlage: Barausgaben und Kreditkäufe zählen bei der Erfassung; Rückzahlungen sind keine Ausgaben; Übertragungen zählen nicht.",
     "现金支出和赊账在记账时计入支出；还款只减少资产和负债；转账不计收支。外币按记账时汇率换算成本位币。": "Barausgaben und Kreditkäufe zählen bei der Erfassung; Rückzahlungen reduzieren nur Aktiva und Verbindlichkeiten; Übertragungen zählen nicht. Fremdwährungen werden zum erfassten Kurs umgerechnet.",
     "支出 · 负债": "Ausgabe · Verbindlichkeit",
-    "还款会自动冲抵该负债账户下最早的未结清账单。": "Die Rückzahlung wird automatisch auf die älteste offene Rechnung dieses Passivkontos angewendet."
+    "还款会自动冲抵该负债账户下最早的未结清账单。": "Die Rückzahlung wird automatisch auf die älteste offene Rechnung dieses Passivkontos angewendet.",
+    "设为固定扣款": "Als feste Abbuchung festlegen",
+    "像会员订阅一样，按周期自动扣款并生成流水。": "Bucht automatisch im Rhythmus ab und erstellt einen Eintrag, wie ein Abonnement.",
+    "本次支出会先记入，下次扣款：{0}": "Diese Ausgabe wird jetzt erfasst; nächste Abbuchung: {0}",
+    "请输入大于 0 的扣款间隔。": "Geben Sie ein Abbuchungsintervall größer als 0 ein.",
+    "支出已记入，并已设为固定扣款": "Ausgabe erfasst und als feste Abbuchung festgelegt",
+    "已生成待还账单，并已设为固定扣款": "Offene Rechnung erstellt und als feste Abbuchung festgelegt"
 };

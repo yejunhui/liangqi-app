@@ -1475,5 +1475,11 @@ export const EN: Record<string, string> = {
     "口径：现金支出和赊账在记账时计入支出；还款不计支出；转账不计收支。": "Basis: cash and credit purchases count as expenses when recorded; repayments are not expenses; transfers are excluded.",
     "现金支出和赊账在记账时计入支出；还款只减少资产和负债；转账不计收支。外币按记账时汇率换算成本位币。": "Cash and credit purchases count as expenses when recorded; repayment only reduces assets and liabilities; transfers are excluded. Foreign currencies are converted at the rate recorded with each entry.",
     "支出 · 负债": "Expense · Liability",
-    "还款会自动冲抵该负债账户下最早的未结清账单。": "Repayment is applied automatically to the oldest open bill for this liability account."
+    "还款会自动冲抵该负债账户下最早的未结清账单。": "Repayment is applied automatically to the oldest open bill for this liability account.",
+    "设为固定扣款": "Set as fixed deduction",
+    "像会员订阅一样，按周期自动扣款并生成流水。": "Deduct automatically on a schedule and create an entry, like a membership subscription.",
+    "本次支出会先记入，下次扣款：{0}": "This expense is recorded now; next deduction: {0}",
+    "请输入大于 0 的扣款间隔。": "Enter a deduction interval greater than 0.",
+    "支出已记入，并已设为固定扣款": "Expense recorded and set as a fixed deduction",
+    "已生成待还账单，并已设为固定扣款": "Bill created and set as a fixed deduction"
 };

@@ -96,3 +96,24 @@ export function getNextRecurringDate(rule: RecurringRule, now = Date.now()): num
     }
     return rule.nextDueDate;
 }
+
+/**
+ * Returns the first occurrence strictly after `now` when a rule is created
+ * together with its first paid entry. This keeps the anchor day from
+ * `startDate` without backfilling cycles that were already recorded manually.
+ */
+export function getFirstFutureRecurringDate(
+    startDate: number,
+    frequency: RecurringFrequency,
+    interval: number,
+    now = Date.now(),
+): number {
+    const rule = { frequency, interval, startDate };
+    let next = advanceRecurringDate(startDate, rule);
+    let guard = 0;
+    while (next <= now && guard < 500) {
+        next = advanceRecurringDate(next, rule);
+        guard += 1;
+    }
+    return next;
+}
